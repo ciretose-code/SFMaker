@@ -140,6 +140,13 @@ struct ConfigPanelView: View {
             }
             .pickerStyle(.segmented)
 
+            if config.exportFormat == .pdf && config.imageSource == .emoji {
+                Label("Emoji are bitmaps, so this PDF won't stay sharp when enlarged. SF Symbols export as vector.",
+                      systemImage: "info.circle")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
             Button(action: export) {
                 Label("Export…", systemImage: "square.and.arrow.up")
                     .frame(maxWidth: .infinity)

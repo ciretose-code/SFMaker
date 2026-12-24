@@ -30,7 +30,7 @@ Three-column `NavigationSplitView` in `ContentView`:
 2. **`PreviewView`** (center) — live 300×300px bitmap preview. Uses `CheckerboardImageView` (an `NSImageView` subclass) which draws a grey checkerboard whenever `backgroundOpacity < 0.01`.
 3. **`ConfigPanelView`** (right) — grouped `Form` with sections for Symbol, Rendering, Background, and Export. Export button triggers `NSSavePanel` then calls `ExportService`.
 
-**`ExportService`** (`Services/ExportService.swift`) — static enum, no state. Renders to `NSBitmapImageRep` directly (avoids `lockFocus` which would multiply by the screen's backing scale factor). PDF export goes through `CGContext`/`CGDataConsumer`. Both paths apply 8% padding around the symbol and `aspectFitRect()` centering. JPEG always gets a white base fill before the background layer.
+**`ExportService`** (`Services/ExportService.swift`) — static enum, no state. Renders to `NSBitmapImageRep` directly (avoids `lockFocus` which would multiply by the screen's backing scale factor). PDF export goes through `CGContext`/`CGDataConsumer`. SF Symbols are drawn into the PDF as vectors with SwiftUI's `ImageRenderer`, because AppKit rasterizes symbol images in a PDF context; `VectorSymbolView` must stay in step with `NSImage.SymbolConfiguration.make(from:)`. Emoji PDFs contain a bitmap, and the config panel says so. Both paths apply 8% padding around the symbol and `aspectFitRect()` centering. JPEG always gets a white base fill before the background layer.
 
 ## Adding an emoji image source
 
