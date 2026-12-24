@@ -18,7 +18,7 @@ SF Image Maker lets you browse the full SF Symbols library, configure every visu
 
 ## Requirements
 
-- macOS 14 Sonoma or later
+- macOS 26 Tahoe or later
 - [SF Symbols app](https://developer.apple.com/sf-symbols/) installed (for the full symbol list; a built-in fallback list is used if not present)
 
 ## Installation
@@ -36,7 +36,7 @@ Use **SF Image Maker -> Check for Updates…** to compare your installed build a
 
 ## Building from source
 
-Requires Xcode 15+.
+Requires Xcode 26+.
 
 ```bash
 git clone https://github.com/ciretose-code/SFMaker.git

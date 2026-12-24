@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this project is
 
-**SF Image Maker** — a macOS 14+ SwiftUI app that exports SF Symbols as pixel-perfect images (PNG, JPEG, TIFF, PDF). Users browse 4,600+ symbols, configure weight/scale/rendering/colors/background, choose an export preset or custom size, and export via ⌘E.
+**SF Image Maker** — a macOS 26+ SwiftUI app that exports SF Symbols as pixel-perfect images (PNG, JPEG, TIFF, PDF). Users browse 4,600+ symbols, configure weight/scale/rendering/colors/background, choose an export preset or custom size, and export via ⌘E.
 
 ## Build & release
 
-Open in Xcode 15+ (no command-line build needed for development):
+Open in Xcode 26+ (no command-line build needed for development):
 ```bash
 open SFMaker.xcodeproj
 ```

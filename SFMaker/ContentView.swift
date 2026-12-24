@@ -13,7 +13,7 @@ struct ContentView: View {
                 .navigationSplitViewColumnWidth(min: 300, ideal: 400)
         } detail: {
             ConfigPanelView()
-                .navigationSplitViewColumnWidth(min: 260, ideal: 300)
+                .navigationSplitViewColumnWidth(min: 280, ideal: 300)
         }
         .navigationTitle(navigationTitle)
         .task { await symbolCache.checkForUpdates() }

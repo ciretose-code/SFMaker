@@ -105,7 +105,7 @@ struct SymbolBrowserView: View {
                 }
                 .padding(8)
             }
-            .onChange(of: searchText) { _ in
+            .onChange(of: searchText) {
                 if let first = displayedSymbols.first {
                     proxy.scrollTo(first, anchor: .top)
                 }
@@ -151,7 +151,7 @@ struct SymbolBrowserView: View {
                 }
                 .padding(8)
             }
-            .onChange(of: emojiSearchText) { _ in
+            .onChange(of: emojiSearchText) {
                 if let first = filteredEmoji.first {
                     proxy.scrollTo(first.id, anchor: .top)
                 }

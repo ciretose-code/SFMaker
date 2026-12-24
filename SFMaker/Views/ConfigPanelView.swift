@@ -50,7 +50,6 @@ struct ConfigPanelView: View {
                     Text(m.rawValue).tag(m)
                 }
             }
-            .pickerStyle(.segmented)
 
             let colorless = config.renderingMode == .monochrome || config.renderingMode == .multicolor
             ColorRowView(label: "Primary", color: $config.primaryColor) {
@@ -110,7 +109,7 @@ struct ConfigPanelView: View {
             if config.exportPreset == .custom {
                 HStack {
                     TextField("Pixels", value: $config.customSize, format: .number)
-                        .onChange(of: config.customSize) { v in
+                        .onChange(of: config.customSize) { _, v in
                             if v < 1    { config.customSize = 1 }
                             if v > 8192 { config.customSize = 8192 }
                         }

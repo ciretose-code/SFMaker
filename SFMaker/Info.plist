@@ -16,6 +16,8 @@
 	<string>SF Image Maker</string>
 	<key>CFBundleDisplayName</key>
 	<string>SF Image Maker</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.developer-tools</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>
