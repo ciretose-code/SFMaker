@@ -13,11 +13,9 @@ Open in Xcode 15+ (no command-line build needed for development):
 open SFMaker.xcodeproj
 ```
 
-To cut a release (archive → notarize → DMG → GitHub release):
-```bash
-./Scripts/release.sh
-```
-One-time notarization setup is documented in the script header. The notary keychain profile name is `sfmaker-notary`.
+To cut a release (archive → notarize → DMG → minisign → GitHub release), use the `/osxr:release` skill. The release script lives in the osxr plugin's `toolkit/release.sh`, not in this repo; it does a dry run unless given `--apply`. Project settings are in `osxr.json`, and secrets live in `~/.config/osxr/`. For machine setup, use `/osxr:setup`.
+
+`agvtool` writes the build number to both `project.pbxproj` and `SFMaker/Info.plist`, so keep `Info.plist` in `commitPaths` in `osxr.json`. Otherwise the committed source reports the previous build and shows a false update prompt.
 
 ## Architecture
 

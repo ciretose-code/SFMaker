@@ -91,6 +91,7 @@ enum ReleaseCheckError: Equatable, LocalizedError {
     case invalidReleaseVersion(String)
     case httpStatus(Int)
     case noPublishedRelease
+    case untrustedReleaseURL
 
     var errorDescription: String? {
         switch self {
@@ -104,6 +105,8 @@ enum ReleaseCheckError: Equatable, LocalizedError {
             return "GitHub returned HTTP \(statusCode) while checking for updates."
         case .noPublishedRelease:
             return "No GitHub release is published yet."
+        case .untrustedReleaseURL:
+            return "GitHub returned an unexpected release page address."
         }
     }
 }
@@ -144,6 +147,14 @@ struct GitHubReleaseChecker {
         self.init(currentVersion: currentVersion, fetcher: fetcher)
     }
 
+    /// The release page URL comes from the network, so only open https://github.com pages without embedded credentials.
+    static func isAllowedReleaseURL(_ url: URL) -> Bool {
+        url.scheme?.lowercased() == "https"
+            && url.host?.lowercased() == "github.com"
+            && url.user == nil
+            && url.password == nil
+    }
+
     func checkForUpdates() async throws -> ReleaseCheckOutcome {
         var request = URLRequest(url: releasesURL, timeoutInterval: 15)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
@@ -169,6 +180,10 @@ struct GitHubReleaseChecker {
         }
 
         if latestVersion > currentVersion.version {
+            guard Self.isAllowedReleaseURL(release.htmlURL) else {
+                throw ReleaseCheckError.untrustedReleaseURL
+            }
+
             return .updateAvailable(
                 currentVersion: currentVersion.displayString,
                 latestVersion: latestVersion.displayString,

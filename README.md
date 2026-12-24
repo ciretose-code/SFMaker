@@ -46,8 +46,15 @@ open SFMaker.xcodeproj
 
 ## Releasing
 
+Releases use the shared osxr toolkit (a Claude Code plugin), configured by `osxr.json`. In Claude Code, run `/osxr:release`, or call the toolkit's script from the project root:
+
 ```bash
-./Scripts/release.sh
+release.sh          # dry run: builds and signs a DMG, publishes nothing
+release.sh --apply  # notarizes, signs checksums, and publishes a GitHub release
 ```
 
-Archives, notarizes, packages a DMG, and publishes a GitHub release in one step. See the script header for one-time notarization credential setup.
+Run it from a clean `main` that is in sync with GitHub. For one-time certificate, notarization, and minisign setup, run `/osxr:setup`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
