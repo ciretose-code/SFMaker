@@ -2,6 +2,7 @@
   "scheme": "SFMaker",
   "project": "SFMaker.xcodeproj",
   "appName": "SF Image Maker",
+  "dmgName": "SFImageMaker",
   "notaryProfile": "osxr-notary",
   "versionSource": "agvtool",
   "commitPaths": ["SFMaker/Info.plist"],
