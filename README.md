@@ -53,7 +53,7 @@ open SFMaker.xcodeproj
 xcodebuild test -project SFMaker.xcodeproj -scheme SFMaker -destination 'platform=macOS'
 ```
 
-GitHub Actions runs the same tests on macOS 26 and 27 for every pull request and every push to `main`.
+GitHub Actions runs the same tests on macOS 26 and 27 for every pull request and every push to `main`. The badge above shows the macOS 26 run.
 
 ## Releasing
 

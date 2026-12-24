@@ -1,0 +1,34 @@
+# Separate from test.yml so the README badge depends on one macOS runner, not two. GitHub can
+# fail to find one and cancel the job, which fails the whole run.
+name: Tests (macOS 27)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  test:
+    name: Tests (xcode-27)
+    # A second OS version because symbol rendering comes from the OS.
+    # `xcode-27` is GitHub's label for its macOS 27 image.
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Runners have no signing certificate.
+      - name: Run the test suite
+        run: |
+          xcodebuild -version
+          xcodebuild test -project SFMaker.xcodeproj -scheme SFMaker \
+            -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO
