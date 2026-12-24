@@ -1,8 +1,11 @@
 # SF Image Maker
 
-Export any SF Symbol as a pixel-perfect image at any size.
+[![Tests](https://github.com/ciretose-code/SFMaker/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/ciretose-code/SFMaker/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/ciretose-code/SFMaker)](https://github.com/ciretose-code/SFMaker/releases/latest)
+![macOS 26+](https://img.shields.io/badge/macOS-26%2B-blue)
+[![License](https://img.shields.io/github/license/ciretose-code/SFMaker)](LICENSE)
 
-![macOS](https://img.shields.io/badge/macOS-26%2B-blue) ![Swift](https://img.shields.io/badge/Swift-6-orange)
+Export any SF Symbol as a pixel-perfect image at any size.
 
 ## What it does
 
