@@ -14,7 +14,7 @@ SF Image Maker lets you browse the full SF Symbols library, configure every visu
 
 **Background** — Pick any background color and opacity. Set opacity to zero for a transparent PNG.
 
-**Export** — Choose from standard icon sizes for iOS, macOS, and watchOS, or enter a custom pixel dimension. Export as PNG, JPEG, TIFF, or PDF. Exports are pixel-exact — no Retina 2× scaling surprises.
+**Export** — Choose from standard icon sizes for iOS, macOS, and watchOS, or enter a custom pixel dimension. Export as PNG, JPEG, TIFF, or PDF. Exports are pixel-exact — no Retina 2× scaling surprises. SF Symbols export to PDF as vector artwork. Emoji PDFs contain a bitmap, because Apple's emoji font is bitmap-based, so choose a large enough size.
 
 ## Requirements
 
