@@ -1,0 +1,36 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  test:
+    name: Tests (${{ matrix.runner }})
+    # Two OS versions because symbol rendering comes from the OS.
+    # `xcode-27` is GitHub's label for its macOS 27 image.
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, xcode-27]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Runners have no signing certificate.
+      - name: Run the test suite
+        run: |
+          xcodebuild -version
+          xcodebuild test -project SFMaker.xcodeproj -scheme SFMaker \
+            -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO
