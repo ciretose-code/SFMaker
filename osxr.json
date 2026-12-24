@@ -1,0 +1,11 @@
+{
+  "scheme": "SFMaker",
+  "project": "SFMaker.xcodeproj",
+  "appName": "SF Image Maker",
+  "notaryProfile": "osxr-notary",
+  "versionSource": "agvtool",
+  "commitPaths": ["SFMaker/Info.plist"],
+  "releaseBranch": "main",
+  "runTests": false,
+  "minisignPublicKeyURL": "https://ciretose.com/ciretose.pub"
+}

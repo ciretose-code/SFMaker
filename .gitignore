@@ -6,3 +6,5 @@ xcuserdata/
 DerivedData/
 .claude/
 build/
+*.p8
+*.key
