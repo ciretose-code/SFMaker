@@ -111,13 +111,13 @@ enum ReleaseCheckError: Equatable, LocalizedError {
     }
 }
 
-protocol ReleaseFetching {
+protocol ReleaseFetching: Sendable {
     func data(for request: URLRequest) async throws -> (Data, URLResponse)
 }
 
 extension URLSession: ReleaseFetching {}
 
-struct GitHubReleaseChecker {
+struct GitHubReleaseChecker: Sendable {
     private struct GitHubRelease: Decodable {
         let tagName: String
         let htmlURL: URL
