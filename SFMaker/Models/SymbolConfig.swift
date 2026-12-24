@@ -252,9 +252,7 @@ extension NSImage.SymbolConfiguration {
         case .monochrome:
             cfg = cfg.applying(.preferringMonochrome())
         case .hierarchical:
-            let color = NSColor(config.primaryColor)
-            cfg = cfg.applying(.preferringHierarchical())
-            cfg = cfg.applying(NSImage.SymbolConfiguration(paletteColors: [color]))
+            cfg = cfg.applying(NSImage.SymbolConfiguration(hierarchicalColor: NSColor(config.primaryColor)))
         case .palette:
             let colors = [
                 NSColor(config.primaryColor),

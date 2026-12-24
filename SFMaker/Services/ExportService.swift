@@ -162,9 +162,7 @@ private struct VectorSymbolView: View {
         case .monochrome:
             symbol.symbolRenderingMode(.monochrome).foregroundStyle(.black)
         case .hierarchical:
-            // A one-color palette, which is what the preview and raster exports draw.
-            symbol.symbolRenderingMode(.palette)
-                .foregroundStyle(config.primaryColor, config.primaryColor, config.primaryColor)
+            symbol.symbolRenderingMode(.hierarchical).foregroundStyle(config.primaryColor)
         case .palette:
             symbol.symbolRenderingMode(.palette)
                 .foregroundStyle(config.primaryColor, config.secondaryColor, config.tertiaryColor)
