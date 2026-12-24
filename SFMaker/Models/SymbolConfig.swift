@@ -46,8 +46,8 @@ final class SymbolConfig: ObservableObject {
 
     private var bag = Set<AnyCancellable>()
 
-    init() {
-        let ud = UserDefaults.standard
+    /// Tests pass their own `defaults` so they never touch the user's saved settings.
+    init(defaults ud: UserDefaults = .standard) {
         symbolName        = ud.string(forKey: Keys.symbolName) ?? "star.fill"
         weight            = SymbolWeight(rawValue: ud.string(forKey: Keys.weight) ?? "") ?? .regular
         scale             = SymbolScale(rawValue: ud.string(forKey: Keys.scale) ?? "") ?? .medium
@@ -64,11 +64,10 @@ final class SymbolConfig: ObservableObject {
         imageSource       = ImageSource(rawValue: ud.string(forKey: Keys.imageSource) ?? "") ?? .sfSymbol
         emojiText         = ud.string(forKey: Keys.emojiText) ?? "😀"
 
-        setupPersistence()
+        setupPersistence(to: ud)
     }
 
-    private func setupPersistence() {
-        let ud = UserDefaults.standard
+    private func setupPersistence(to ud: UserDefaults) {
         $symbolName.dropFirst().sink        { ud.set($0, forKey: Keys.symbolName) }.store(in: &bag)
         $weight.dropFirst().sink            { ud.set($0.rawValue, forKey: Keys.weight) }.store(in: &bag)
         $scale.dropFirst().sink             { ud.set($0.rawValue, forKey: Keys.scale) }.store(in: &bag)

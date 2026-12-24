@@ -44,6 +44,14 @@ cd SFMaker
 open SFMaker.xcodeproj
 ```
 
+## Tests
+
+```bash
+xcodebuild test -project SFMaker.xcodeproj -scheme SFMaker -destination 'platform=macOS'
+```
+
+GitHub Actions runs the same tests on macOS 26 and 27 for every pull request and every push to `main`.
+
 ## Releasing
 
 Releases use the shared osxr toolkit (a Claude Code plugin), configured by `osxr.json`. In Claude Code, run `/osxr:release`, or call the toolkit's script from the project root:

@@ -13,6 +13,12 @@ Open in Xcode 15+ (no command-line build needed for development):
 open SFMaker.xcodeproj
 ```
 
+Run the tests (`SFMakerTests`, XCTest, hosted in the app; CI runs them on macOS 26 and 27):
+```bash
+xcodebuild test -project SFMaker.xcodeproj -scheme SFMaker -destination 'platform=macOS'
+```
+In tests, create `SymbolConfig(defaults:)` with a throwaway `UserDefaults` suite. The plain `SymbolConfig()` writes to the user's real settings.
+
 To cut a release (archive → notarize → DMG → minisign → GitHub release), use the `/osxr:release` skill. The release script lives in the osxr plugin's `toolkit/release.sh`, not in this repo; it does a dry run unless given `--apply`. Project settings are in `osxr.json`, and secrets live in `~/.config/osxr/`. For machine setup, use `/osxr:setup`.
 
 `agvtool` writes the build number to both `project.pbxproj` and `SFMaker/Info.plist`, so keep `Info.plist` in `commitPaths` in `osxr.json`. Otherwise the committed source reports the previous build and shows a false update prompt.

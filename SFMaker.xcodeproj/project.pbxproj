@@ -22,7 +22,18 @@
 		A1B2C3D4E5F60001A2B3C4D5 /* EmojiProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5A60001B2C3D4E5 /* EmojiProvider.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		7E5700000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 175E5885D4B50F81F10B36E1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 43F6E3121CE748BFB628B83E;
+			remoteInfo = SFMaker;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		7E5700000000000000000002 /* SFMakerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SFMakerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3349319D9ADE7FDD9E796C33 /* fallback-symbols.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "fallback-symbols.txt"; sourceTree = "<group>"; };
 		4BF4EF6CEB1E960114611F44 /* SF Image Maker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "SF Image Maker.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		554B2BF4E86A3EF81731F49F /* SymbolBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SymbolBrowserView.swift; sourceTree = "<group>"; };
@@ -38,6 +49,14 @@
 		EBB74FBD4D7ED9DC19C9D33A /* ExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportService.swift; sourceTree = "<group>"; };
 		B1C2D3E4F5A60001B2C3D4E5 /* EmojiProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiProvider.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		7E5700000000000000000003 /* SFMakerTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SFMakerTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXGroup section */
 		18BD1742B321272D102CA866 /* Resources */ = {
@@ -64,6 +83,7 @@
 			isa = PBXGroup;
 			children = (
 				4BF4EF6CEB1E960114611F44 /* SF Image Maker.app */,
+				7E5700000000000000000002 /* SFMakerTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -91,6 +111,7 @@
 			isa = PBXGroup;
 			children = (
 				8EF9F637250C004B3489BADE /* SFMaker */,
+				7E5700000000000000000003 /* SFMakerTests */,
 				2AA32F7BC6EC7785774E8632 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -129,6 +150,25 @@
 			productReference = 4BF4EF6CEB1E960114611F44 /* SF Image Maker.app */;
 			productType = "com.apple.product-type.application";
 		};
+		7E5700000000000000000004 /* SFMakerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7E5700000000000000000008 /* Build configuration list for PBXNativeTarget "SFMakerTests" */;
+			buildPhases = (
+				7E5700000000000000000005 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7E5700000000000000000006 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				7E5700000000000000000003 /* SFMakerTests */,
+			);
+			name = SFMakerTests;
+			productName = SFMakerTests;
+			productReference = 7E5700000000000000000002 /* SFMakerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -140,6 +180,10 @@
 				TargetAttributes = {
 					43F6E3121CE748BFB628B83E = {
 						ProvisioningStyle = Automatic;
+					};
+					7E5700000000000000000004 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 43F6E3121CE748BFB628B83E;
 					};
 				};
 			};
@@ -158,6 +202,7 @@
 			projectRoot = "";
 			targets = (
 				43F6E3121CE748BFB628B83E /* SFMaker */,
+				7E5700000000000000000004 /* SFMakerTests */,
 			);
 		};
 /* End PBXProject section */
@@ -193,7 +238,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7E5700000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7E5700000000000000000006 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 43F6E3121CE748BFB628B83E /* SFMaker */;
+			targetProxy = 7E5700000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		38F77E70D295CEE2212ECADA /* Release */ = {
@@ -373,6 +433,36 @@
 			};
 			name = Debug;
 		};
+		7E5700000000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 6D39SX3E6V;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ciretose.sfimagemaker.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.9;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SF Image Maker.app/Contents/MacOS/SF Image Maker";
+			};
+			name = Debug;
+		};
+		7E570000000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 6D39SX3E6V;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ciretose.sfimagemaker.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.9;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SF Image Maker.app/Contents/MacOS/SF Image Maker";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -390,6 +480,15 @@
 			buildConfigurations = (
 				76C6058163E879DDAF45C8BE /* Debug */,
 				38F77E70D295CEE2212ECADA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7E5700000000000000000008 /* Build configuration list for PBXNativeTarget "SFMakerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7E5700000000000000000009 /* Debug */,
+				7E570000000000000000000A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
