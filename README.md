@@ -2,7 +2,7 @@
 
 Export any SF Symbol as a pixel-perfect image at any size.
 
-![macOS](https://img.shields.io/badge/macOS-14%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5.9-orange)
+![macOS](https://img.shields.io/badge/macOS-26%2B-blue) ![Swift](https://img.shields.io/badge/Swift-6-orange)
 
 ## What it does
 
